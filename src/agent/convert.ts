@@ -61,5 +61,48 @@ function isFunctionCallOrReasoningItem(
 export function convertStoredMessagesToInputs(
   messages: Message[],
 ): InputsUnion1[] {
-  throw new Error("Not implemented — your turn!");
+  
+  const inputs: InputsUnion1[] = [];
+
+  for (let msg of messages) {
+    if (msg.role === 'user') {
+      inputs.push({
+        role: 'user',
+        content: msg.content
+      })
+    } else {
+      if (msg.toolCalls && msg.toolCalls.length > 0) {
+        msg.toolCalls.forEach((tc, i) =>
+          inputs.push(
+            {
+              type: "function_call",
+              callId: `call_${msg.id}_${i}`,
+              name: tc.name,
+              arguments: tc.arguments,
+            },
+            {
+              type: "function_call_output",
+              callId: `call_${msg.id}_${i}`,
+              output: tc.output,
+            }
+          ),
+        );
+        if(msg.content) {
+          inputs.push({
+            role: "assistant",
+            content: msg.content,
+          });
+        }
+        
+      } else {
+        if (msg.content) {
+          inputs.push({
+            role: "assistant",
+            content: msg.content,
+          });
+        }
+      }
+    }
+  }
+  return inputs;
 }

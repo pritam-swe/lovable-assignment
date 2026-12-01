@@ -18,10 +18,10 @@ bun run start                # Starts the server on port 3000
 Implement the helper functions in `src/storage/index.ts`.
 
 - [x] **1.1** Implement `generateId()` — return `crypto.randomUUID()`
-- [ ] **1.2** Implement `saveProject(project)` — write JSON to `/data/<id>.json` using `Bun.write()`
-- [ ] **1.3** Implement `loadProject(id)` — read from `/data/<id>.json` using `Bun.file()`, return `null` if not found
-- [ ] **1.4** Implement `listProjects()` — read all `.json` files from `/data/`, parse and return them
-- [ ] **1.5** Implement `deleteProject(id)` — delete the JSON file using `unlink()`
+- [x] **1.2** Implement `saveProject(project)` — write JSON to `/data/<id>.json` using `Bun.write()`
+- [x] **1.3** Implement `loadProject(id)` — read from `/data/<id>.json` using `Bun.file()`, return `null` if not found
+- [x] **1.4** Implement `listProjects()` — read all `.json` files from `/data/`, parse and return them
+- [x] **1.5** Implement `deleteProject(id)` — delete the JSON file using `unlink()`
 
 **Verify:**
 ```bash
@@ -32,10 +32,10 @@ bun test tests/phase1.test.ts
 
 ## Phase 2 AI Agent Setup
 
-- [ ] **2.1** Set your `API_KEY` in `.env`
-- [ ] **2.2** Implement `src/testAI.ts` — send one prompt via OpenRouter SDK, print the response
-- [ ] **2.3** Implement `convertStoredMessagesToInputs()` in `src/agent/convert.ts` — converts our stored Message[] into the InputsUnion1[] format the Responses API expects. Your CLI agent kept inputs in memory; now they're on disk, so you need to rebuild them.
-- [ ] **2.4** Implement `writeFileExecute()` in `src/agent/tools.ts` — write a file, create parent dirs, block path traversal
+- [x] **2.1** Set your `API_KEY` in `.env`
+- [x] **2.2** Implement `src/testAI.ts` — send one prompt via OpenRouter SDK, print the response
+- [x] **2.3** Implement `convertStoredMessagesToInputs()` in `src/agent/convert.ts` — converts our stored Message[] into the InputsUnion1[] format the Responses API expects. Your CLI agent kept inputs in memory; now they're on disk, so you need to rebuild them.
+- [x] **2.4** Implement `writeFileExecute()` in `src/agent/tools.ts` — write a file, create parent dirs, block path traversal
 - [ ] **2.5** Implement `readFileExecute()` in `src/agent/tools.ts` — read a file, return error if missing, block path traversal
 - [ ] **2.6** Implement `listFilesExecute()` in `src/agent/tools.ts` — list directory contents, return error if missing, block path traversal
 - [ ] **2.7** Implement `runAgentLoop()` in `src/agent/loop.ts` — same loop as your CLI agent, but takes inputs + projectDir and returns `{ content, toolCalls }`. Must handle all 4 tools: bash, writeFile, readFile, listFiles

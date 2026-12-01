@@ -26,7 +26,14 @@ export const bashExecute = async (command: string, cwd: string) => {
 // 4. Write: Bun.write(fullPath, args.content)
 // 5. Return { success: true, path: args.filePath }
 export const writeFileExecute = async (args: { filePath: string; content: string }, cwd: string) => {
-  throw new Error("Not implemented — your turn!");
+  const fullPath = path.resolve(cwd, args.filePath);
+  const relativePath = path.relative(cwd, fullPath);
+  if (relativePath === ".." || relativePath.startsWith(`..${path.sep}`)) {
+    return {error: `Path ${fullPath} not allowed`}
+  }
+  await mkdir(path.dirname(fullPath), {recursive: true});
+  const res = await Bun.write(fullPath, args.content)
+  return {success: true, path: args.filePath}
 };
 
 // TODO: Read a file from disk.
