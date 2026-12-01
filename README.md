@@ -17,7 +17,7 @@ bun run start                # Starts the server on port 3000
 
 Implement the helper functions in `src/storage/index.ts`.
 
-- [ ] **1.1** Implement `generateId()` — return `crypto.randomUUID()`
+- [x] **1.1** Implement `generateId()` — return `crypto.randomUUID()`
 - [ ] **1.2** Implement `saveProject(project)` — write JSON to `/data/<id>.json` using `Bun.write()`
 - [ ] **1.3** Implement `loadProject(id)` — read from `/data/<id>.json` using `Bun.file()`, return `null` if not found
 - [ ] **1.4** Implement `listProjects()` — read all `.json` files from `/data/`, parse and return them

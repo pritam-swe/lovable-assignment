@@ -10,12 +10,13 @@ const client = new OpenRouter({
   apiKey: process.env.API_KEY,
 });
 
-const MODEL = 'google/gemini-2.5-flash';
+const MODEL = "openrouter/free";
 
 export interface AgentResult {
   content: string;
   toolCalls: ToolCall[];
 }
+
 
 // TODO: Send messages to the AI, execute any tool calls it makes, repeat until done.
 //
